@@ -2,21 +2,21 @@
 <div class="min-h-screen py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-300"
      [class.light-mode]="!isDarkMode"
      [class.dark-mode]="isDarkMode">
-  
+
   <!-- Header Section -->
   <div class="max-w-4xl mx-auto text-center mb-12 pt-[1%]">
-    
-    
+
+
     <h1 class="text-4xl font-bold mb-4 transition-colors duration-300"
         [class.light-mode]="!isDarkMode"
         [class.dark-mode]="isDarkMode">
       Let's Work Together
     </h1>
-    
+
     <p class="text-xl max-w-2xl mx-auto transition-colors duration-300"
        [class.light-mode]="!isDarkMode"
        [class.dark-mode]="isDarkMode">
-      Ready to bring your vision to life? Share your project details and let's discuss 
+      Ready to bring your vision to life? Share your project details and let's discuss
       how we can create something amazing together.
     </p>
   </div>
@@ -26,7 +26,7 @@
     <mat-card class="overflow-hidden shadow-2xl border-0 transition-colors duration-300"
               [class.light-mode]="!isDarkMode"
               [class.dark-mode]="isDarkMode">
-      
+
       <!-- Form Header -->
       <div class="px-8 py-6 border-b transition-colors duration-300"
            [class.border-gray-200]="!isDarkMode"
@@ -45,16 +45,16 @@
 
       <!-- Form Content -->
       <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="p-8 space-y-6">
-        
+
         <!-- Name Field -->
         <mat-form-field appearance="fill" class="w-full custom-field">
           <mat-label>Name or Company</mat-label>
-          <input matInput 
-                 formControlName="name" 
+          <input matInput
+                 formControlName="name"
                  placeholder="John Doe or Acme Corp"
                  [class.text-gray-900]="!isDarkMode"
                  [class.text-white]="isDarkMode">
-          <mat-icon matSuffix [class.text-gray-400]="!isDarkMode" 
+          <mat-icon matSuffix [class.text-gray-400]="!isDarkMode"
                     [class.text-gray-500]="isDarkMode">person</mat-icon>
           @if (contactForm.get('name')?.invalid && contactForm.get('name')?.touched) {
             <mat-error>Name is required</mat-error>
@@ -64,13 +64,13 @@
         <!-- Email Field -->
         <mat-form-field appearance="fill" class="w-full custom-field">
           <mat-label>Email Address</mat-label>
-          <input matInput 
-                 type="email" 
-                 formControlName="email" 
+          <input matInput
+                 type="email"
+                 formControlName="email"
                  placeholder="john@example.com"
                  [class.text-gray-900]="!isDarkMode"
                  [class.text-white]="isDarkMode">
-          <mat-icon matSuffix [class.text-gray-400]="!isDarkMode" 
+          <mat-icon matSuffix [class.text-gray-400]="!isDarkMode"
                     [class.text-gray-500]="isDarkMode">email</mat-icon>
           @if (contactForm.get('email')?.invalid && contactForm.get('email')?.touched) {
             <mat-error>
@@ -86,13 +86,13 @@
         <!-- Phone Field (Optional) -->
         <mat-form-field appearance="fill" class="w-full custom-field">
           <mat-label>Phone Number (Optional)</mat-label>
-          <input matInput 
-                 type="tel" 
-                 formControlName="phone" 
+          <input matInput
+                 type="tel"
+                 formControlName="phone"
                  placeholder="+1 (555) 123-4567"
                  [class.text-gray-900]="!isDarkMode"
                  [class.text-white]="isDarkMode">
-          <mat-icon matSuffix [class.text-gray-400]="!isDarkMode" 
+          <mat-icon matSuffix [class.text-gray-400]="!isDarkMode"
                     [class.text-gray-500]="isDarkMode">phone</mat-icon>
         </mat-form-field>
 
@@ -105,7 +105,7 @@
               <mat-option [value]="option.value">{{ option.label }}</mat-option>
             }
           </mat-select>
-          <mat-icon matSuffix [class.text-gray-400]="!isDarkMode" 
+          <mat-icon matSuffix [class.text-gray-400]="!isDarkMode"
                     [class.text-gray-500]="isDarkMode">attach_money</mat-icon>
         </mat-form-field>
 
@@ -119,7 +119,7 @@
               </mat-option>
             }
           </mat-select>
-          <mat-icon matSuffix [class.text-gray-400]="!isDarkMode" 
+          <mat-icon matSuffix [class.text-gray-400]="!isDarkMode"
                     [class.text-gray-500]="isDarkMode">build</mat-icon>
           @if (contactForm.get('serviceType')?.invalid && contactForm.get('serviceType')?.touched) {
             <mat-error>Please select a service type</mat-error>
@@ -129,14 +129,14 @@
         <!-- Description Field -->
         <mat-form-field appearance="fill" class="w-full custom-field">
           <mat-label>Project Description</mat-label>
-          <textarea matInput 
-                    formControlName="description" 
-                    rows="5" 
+          <textarea matInput
+                    formControlName="description"
+                    rows="5"
                     placeholder="Tell me about your project, goals, timeline, and any specific requirements..."
                     [class.text-gray-900]="!isDarkMode"
                     [class.text-white]="isDarkMode">
           </textarea>
-          <mat-icon matSuffix [class.text-gray-400]="!isDarkMode" 
+          <mat-icon matSuffix [class.text-gray-400]="!isDarkMode"
                     [class.text-gray-500]="isDarkMode">description</mat-icon>
           @if (contactForm.get('description')?.invalid && contactForm.get('description')?.touched) {
             <mat-error>Project description is required</mat-error>
@@ -154,22 +154,24 @@
 
         <!-- Submit Button -->
         <div class="flex flex-col sm:flex-row gap-4 pt-6">
-          <button type="submit" 
-                  mat-raised-button 
-                  color="primary" 
+          <button type="submit"
+                  mat-raised-button
+                  color="primary"
                   class="flex-1 py-3 text-lg font-medium"
                   [disabled]="contactForm.invalid || isSubmitting">
             @if (isSubmitting) {
               <mat-spinner diameter="20" class="inline-block mr-2"></mat-spinner>
               Sending...
             } @else {
+            <ng-container ngProjectAs=".material-icons:not([iconPositionEnd]), mat-icon:not([iconPositionEnd]), [matButtonIcon]:not([iconPositionEnd]), .material-symbols-outlined:not([iconPositionEnd]), .material-symbols-rounded:not([iconPositionEnd]), .material-symbols-sharp:not([iconPositionEnd])">
               <mat-icon class="mr-2">send</mat-icon>
               Send Message
+            </ng-container>
             }
           </button>
-          
-          <button type="button" 
-                  mat-stroked-button 
+
+          <button type="button"
+                  mat-stroked-button
                   class="sm:w-auto py-3 transition-colors duration-300"
                   [class.text-gray-700]="!isDarkMode"
                   [class.text-gray-300]="isDarkMode"
