@@ -1,39 +1,35 @@
 import { Routes } from '@angular/router';
-import { HomeComponent } from './home-component/home-component';
-import { WorkComponent } from './work-component/work-component';
-import { BlogComponent } from './blog-component/blog-component';
 import { ContactComponent } from './contact-component/contact-component';
-import { BlogDetailComponent } from './blog-detail-component/blog-detail-component';
 
 export const routes: Routes = [
   {
-    path: 'about', 
-    component: HomeComponent,
+    path: 'about',
+   loadComponent: () => import('./home-component/home-component').then(m => m.HomeComponent),
     title: "About"
   },
   {
     path: '',
-    component: HomeComponent,
+    loadComponent: () => import('./home-component/home-component').then(m => m.HomeComponent),
     title: "About"
   },
   {
     path: 'work',
-    component: WorkComponent,
+    loadComponent: () => import('./work-component/work-component').then(m => m.WorkComponent),
     title: "Work"
   },
   {
     path: 'blog',
-    component: BlogComponent,
+    loadComponent: () => import('./blog-component/blog-component').then(m => m.BlogComponent),
     title: "Blog"
   },
   {
     path: 'blog/:slug',
-    component: BlogDetailComponent,
+    loadComponent: () => import('./blog-detail-component/blog-detail-component').then(m => m.BlogDetailComponent),
     title: "Blog Post"
   },
   {
     path: 'contact',
-    component: ContactComponent,
+    loadComponent: () => import('./contact-component/contact-component').then(m=> m.ContactComponent),
     title: "Contact"
   }
 ];
